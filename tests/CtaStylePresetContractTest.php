@@ -105,6 +105,24 @@ $unsafeContacts = Cta_Style_Preset::render(
 );
 cta_assert(! str_contains($unsafeContacts, '<a '), 'invalid phone and email do not render anchor');
 
+$legacyTokens = Cta_Style_Preset::render(
+    'Xem [website], chat [zalo], gọi [phone], gửi [email], ghé [address], giữ [omi_faq].',
+    'soft',
+    [
+        'website' => 'https://baloquatang.net/',
+        'zalo' => 'https://zalo.me/0901167668',
+        'phone' => '0988693337',
+        'email' => 'info@baloquatang.net',
+        'address' => '48/1 Duong So 3',
+    ]
+);
+cta_assert(str_contains($legacyTokens, '<a href="https://baloquatang.net/">Website</a>'), 'legacy [website] renders Website link');
+cta_assert(str_contains($legacyTokens, '<a href="https://zalo.me/0901167668">Zalo</a>'), 'legacy [zalo] renders Zalo link');
+cta_assert(str_contains($legacyTokens, '<a href="tel:0988693337">0988693337</a>'), 'legacy [phone] renders tel link');
+cta_assert(str_contains($legacyTokens, '<a href="mailto:info@baloquatang.net">Email</a>'), 'legacy [email] renders mailto link');
+cta_assert(str_contains($legacyTokens, '48/1 Duong So 3') && ! str_contains($legacyTokens, 'href="48/1'), 'legacy [address] stays plain text');
+cta_assert(str_contains($legacyTokens, '[omi_faq]') && ! str_contains($legacyTokens, 'href="[omi_faq]"'), 'non-CTA shortcode token stays untouched');
+
 if ($failed > 0) {
     fwrite(STDERR, "{$failed} failed\n");
     exit(1);

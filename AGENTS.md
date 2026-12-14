@@ -29,10 +29,26 @@
 - Codex MUST NOT read tokens, passwords, private keys, `.env`, credentials, or live WP option values containing secrets.
 - Codex MUST NOT store secrets, `.env` values, tokens, production logs, credentials, or speculation in `codebase-memory`.
 - Codex MUST write memory ONLY WHEN a durable decision has been verified from code/docs or explicitly confirmed by the user.
-- Codex MUST NOT deploy, upload, commit, push, install dependencies, run migrations, alter databases, package releases, or bump plugin version unless explicitly requested.
-- Codex MUST NOT automatically increment the plugin version. Version changes require explicit release/versioning request.
-- Codex MUST NOT package plugin ZIPs, create GitHub Releases, or bump plugin version unless explicitly requested.
+- Codex MUST NOT deploy to live WordPress sites, upload to external servers, install dependencies, run migrations, or alter databases unless explicitly requested.
+- Whenever runtime source of `wp-seo-ai` changes, Codex MUST follow the **WordPress Plugin Release Policy** below (auto-bump version, sync header/constant/metadata, lint + test, commit + push, tag, GitHub Release with ZIP, and verify updater).
 - Codex MUST NOT use backend `.secure\deploy-diff.ps1` for plugin files; that script only tracks `..\omnichannel-backend`.
+
+## WordPress Plugin Release Policy
+
+Canonical repository: `https://github.com/trung8356621/wp-seo-ai`
+
+Mandatory whenever WordPress plugin runtime source changes:
+
+1. Automatically bump the version following the existing semver rule (`patch` by default via `bin/release.php` / `Release_Automation`).
+2. Sync the version in the plugin header (`Version:`), `OMI_SEO_AI_BRIDGE_VERSION` constant in `omi-seo-ai-bridge.php`, and any related update metadata.
+3. Run PHP lint and all standalone regression tests (`tests/*.php`).
+4. Commit and push source to `origin/main`.
+5. Create the matching Git tag (`{version}`, no `v` prefix) and push it to `origin`.
+6. Create the GitHub Release with changelog and attach the deterministic plugin ZIP (`wp-seo-ai-{version}.zip`) per the release workflow (`bin/build-plugin-release.php` / `.github/workflows/release.yml`).
+7. Verify the plugin update mechanism (`Plugin_Updater` / GitHub Releases API) recognizes the new version.
+
+- **Never** push source changes without creating the corresponding GitHub Release.
+- If a task only modifies Laravel addon/client (`omnichannel-addons` / `omnichannel-client`) and uses existing WordPress APIs, **do not** bump the plugin version.
 
 ## Plugin Architecture
 
@@ -77,7 +93,7 @@
 
 ## Skills
 
-- Use `$plugin-release-package` only for explicit plugin version/package/release requests.
+- Use `$plugin-release-package` / `bin/release.php` for plugin version/package/release execution.
 - Use backend `$cross-repo-contract-change` for API/auth/site-sync/publishing/media/updater/capability contract changes involving both repos.
 
 ## Final Response
