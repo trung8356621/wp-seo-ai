@@ -476,6 +476,18 @@ final class Admin_Frontend_Edit_Link
         return null;
     }
 
+    /**
+     * SEO-OPS Edit Article link for a WP post (via the wp-edit-redirect resolver).
+     */
+    public static function laravel_edit_url_for_post(int $wpId): string
+    {
+        if ($wpId <= 0) {
+            return '';
+        }
+
+        return self::buildLaravelRedirectUrl($wpId, self::resolveSingularType((string) get_post_type($wpId)));
+    }
+
     private static function resolveSingularType(string $postType): string
     {
         return $postType === 'product' ? 'product' : 'article';

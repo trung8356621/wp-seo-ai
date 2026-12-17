@@ -375,7 +375,9 @@ final class Laravel_Push_Sync
         }
 
         if (Sync_Provider::is_sync_excluded_post($postId)) {
-            $message = 'Trang chủ WordPress không được đồng bộ lên Laravel.';
+            $message = class_exists(Sync_Exclusions::class) && Sync_Exclusions::is_excluded($postId)
+                ? 'Bài này đang bị loại trừ đồng bộ trong WP Bridge Settings — không đẩy lên SEO-OPS.'
+                : 'Trang chủ WordPress không được đồng bộ lên Laravel.';
             self::record_push_result(false, $message);
 
             return ['success' => false, 'message' => $message];

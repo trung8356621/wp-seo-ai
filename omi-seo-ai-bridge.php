@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TVH SEO AI Bridge
  * Description:       Kết nối WordPress với Laravel Omnichannel Backend để đồng bộ nội dung TVH SEO AI.
- * Version:           1.0.95
+ * Version:           1.0.96
  * Author:            TVH
  */
 
@@ -41,7 +41,7 @@ if (defined('OMI_SEO_AI_BRIDGE_LOADED')) {
 }
 
 define('OMI_SEO_AI_BRIDGE_LOADED', true);
-define('OMI_SEO_AI_BRIDGE_VERSION', '1.0.95');
+define('OMI_SEO_AI_BRIDGE_VERSION', '1.0.96');
 define('OMI_SEO_AI_BRIDGE_SLUG', 'wp-seo-ai');
 define('OMI_SEO_AI_BRIDGE_OPTION_READ', 'omi_seo_read_token');
 define('OMI_SEO_AI_BRIDGE_OPTION_WRITE', 'omi_seo_write_token');
@@ -67,6 +67,7 @@ require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-attachment-variant-repair.
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-attachment-binary-replacer.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-content-type-map.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-sync-provider.php';
+require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-sync-exclusions.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-capability-manifest.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-post-analysis-service.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-link-catalog-extractor.php';
@@ -116,6 +117,7 @@ add_action('init', static function (): void {
     \OmiSeoAiBridge\Laravel_Push_Sync::register();
     \OmiSeoAiBridge\Site_Sync_Change_Log::register();
     \OmiSeoAiBridge\Site_Sync_Outbox::register();
+    \OmiSeoAiBridge\Sync_Exclusions::register();
     \OmiSeoAiBridge\Local_Seo_Engine::register();
     \OmiSeoAiBridge\Post_Analysis_Service::register();
     \OmiSeoAiBridge\Faq_Shortcode::register();
@@ -228,6 +230,26 @@ add_action('admin_enqueue_scripts', static function (string $hook): void {
         [],
         OMI_SEO_AI_BRIDGE_VERSION
     );
+
+    if (omi_seo_ai_bridge_current_admin_view() === 'settings') {
+        wp_enqueue_script(
+            'omi-seo-ai-sync-exclusions',
+            OMI_SEO_AI_BRIDGE_URL . 'assets/sync-exclusions.js',
+            [],
+            OMI_SEO_AI_BRIDGE_VERSION,
+            true
+        );
+        wp_localize_script('omi-seo-ai-sync-exclusions', 'omiSyncExclusions', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'action' => \OmiSeoAiBridge\Sync_Exclusions::AJAX_SEARCH,
+            'nonce' => wp_create_nonce(\OmiSeoAiBridge\Sync_Exclusions::NONCE),
+            'i18n' => [
+                'noResults' => __('Không tìm thấy kết quả.', 'omi-seo-ai-bridge'),
+                'searching' => __('Đang tìm…', 'omi-seo-ai-bridge'),
+                'remove' => __('Bỏ chọn', 'omi-seo-ai-bridge'),
+            ],
+        ]);
+    }
 
     if (omi_seo_ai_bridge_current_admin_view() === 'repair-images') {
         wp_enqueue_script(
@@ -348,6 +370,27 @@ add_action('admin_init', static function (): void {
             'page' => 'omi-seo-ai-settings',
             'updated' => '1',
         ], admin_url('admin.php')));
+        exit;
+    }
+
+    if (isset($_POST['omi_seo_save_sync_exclusions']) || isset($_POST['omi_seo_retry_sync_exclusions'])) {
+        if (isset($_POST['omi_seo_save_sync_exclusions'])) {
+            $termIds = isset($_POST['omi_seo_sync_excluded_terms']) && is_array($_POST['omi_seo_sync_excluded_terms'])
+                ? array_map('intval', (array) wp_unslash($_POST['omi_seo_sync_excluded_terms']))
+                : [];
+            $postIds = isset($_POST['omi_seo_sync_excluded_posts']) && is_array($_POST['omi_seo_sync_excluded_posts'])
+                ? array_map('intval', (array) wp_unslash($_POST['omi_seo_sync_excluded_posts']))
+                : [];
+            $result = \OmiSeoAiBridge\Sync_Exclusions::save_settings($termIds, $postIds);
+        } else {
+            $result = \OmiSeoAiBridge\Sync_Exclusions::reconcile_now();
+        }
+
+        wp_safe_redirect(add_query_arg([
+            'page' => 'omi-seo-ai-settings',
+            'exclusions_result' => ($result['success'] ?? false) ? 'ok' : 'fail',
+            'exclusions_msg' => rawurlencode((string) ($result['message'] ?? '')),
+        ], admin_url('admin.php')) . '#omi-sync-exclusions');
         exit;
     }
 

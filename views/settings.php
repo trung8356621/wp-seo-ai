@@ -316,6 +316,10 @@ $localhost_warning = function_exists('omi_seo_ai_bridge_laravel_localhost_warnin
 
         <hr style="margin: 28px 0; border: 0; border-top: 1px solid #e5e7eb;" />
 
+        <?php include __DIR__ . '/partials/sync-exclusions.php'; ?>
+
+        <hr style="margin: 28px 0; border: 0; border-top: 1px solid #e5e7eb;" />
+
         <h3 style="margin: 0 0 12px;"><?php esc_html_e('Cập nhật plugin (GitHub Releases)', 'omi-seo-ai-bridge'); ?></h3>
         <p class="description" style="margin-bottom: 16px;">
             <?php esc_html_e('Kiểm tra bản mới từ GitHub Releases. Không gọi Laravel Update Server.', 'omi-seo-ai-bridge'); ?>

@@ -12,9 +12,9 @@ final class Sync_Provider
 {
     /**
      * Canonical post IDs excluded from Site Sync (discover counts, FULL/delta
-     * enumeration, manifests, push). Today: static front page when
-     * show_on_front=page. Extend this list — do not re-implement exclusions
-     * in V2/V3 count queries.
+     * enumeration, manifests, push): static front page when show_on_front=page,
+     * plus WP Sync Exclusions from WP Bridge Settings ({@see Sync_Exclusions}).
+     * Extend this list — do not re-implement exclusions in V2/V3 count queries.
      *
      * @return list<int>
      */
@@ -28,6 +28,11 @@ final class Sync_Provider
             if ($frontPageId > 0) {
                 $ids[] = $frontPageId;
             }
+        }
+
+        // WP Sync Exclusions (WP Bridge Settings): selected categories (+ children) and posts.
+        if (class_exists(Sync_Exclusions::class)) {
+            $ids = array_merge($ids, Sync_Exclusions::effective_post_ids());
         }
 
         $ids = array_values(array_unique(array_filter(
