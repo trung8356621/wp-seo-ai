@@ -255,8 +255,8 @@ $cursorStuckDetected = $hasMore && $cursorBefore === $cursorStuck;
 omi_h_assert($cursorStuckDetected, 'F: stuck cursor detectable when has_more and equal');
 
 $orchCandidates = [
-    dirname(__DIR__, 2).'/omnichannel-addons/site-sync/src/Services/Orchestration/RunSiteSyncV3Orchestrator.php',
-    'D:/work/omnichannel-addons/site-sync/src/Services/Orchestration/RunSiteSyncV3Orchestrator.php',
+    dirname(__DIR__, 2).'/addons/site-sync/src/Services/Orchestration/RunSiteSyncV3Orchestrator.php',
+    dirname(__DIR__, 1).'/../addons/site-sync/src/Services/Orchestration/RunSiteSyncV3Orchestrator.php',
 ];
 $orchSrc = '';
 foreach ($orchCandidates as $orchPath) {

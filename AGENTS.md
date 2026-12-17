@@ -4,7 +4,7 @@
 
 - This repository is the WordPress bridge plugin for the Omnichannel workspace.
 - Display name may be `OmniChannel SEO AI Bridge`; main plugin file is `omi-seo-ai-bridge.php`.
-- The Laravel backend at `..\omnichannel-client` is canonical for business workflow, publishing schedule, Site Sync orchestration, Agent/MCP, and core contracts. Plugin ZIP distribution is GitHub Releases only.
+- The Laravel backend at `..\client` is canonical for business workflow, publishing schedule, Site Sync orchestration, Agent/MCP, and core contracts. Plugin ZIP distribution is GitHub Releases only.
 - This plugin exposes WordPress REST endpoints, reads/writes WP content/media/SEO metadata, pushes local changes to Laravel, and receives Laravel writes through token-authenticated API calls.
 
 ## Source Of Truth
