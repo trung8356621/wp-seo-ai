@@ -1,0 +1,554 @@
+{
+    "suite": "suite-domain",
+    "run_at": "2026-12-25T08:46:23+00:00",
+    "pass": 75,
+    "total": 78,
+    "results": [
+        {
+            "id": "N-VP-AUTH-401-334",
+            "desc": "wp/v2/az_vehicle_profile GET none",
+            "result": "PASS",
+            "observed": "GET /wp/v2/az_vehicle_profile [none] -> 401 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-AUTH-403-d88",
+            "desc": "wp/v2/az_vehicle_profile GET app:ind_editor",
+            "result": "PASS",
+            "observed": "GET /wp/v2/az_vehicle_profile [app:ind_editor] -> 403 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-AUTH-403-a8a",
+            "desc": "wp/v2/az_vehicle_profile GET app:ind_shop",
+            "result": "PASS",
+            "observed": "GET /wp/v2/az_vehicle_profile [app:ind_shop] -> 403 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-AUTH-200-abe",
+            "desc": "wp/v2/az_vehicle_profile GET app:ind_admin",
+            "result": "PASS",
+            "observed": "GET /wp/v2/az_vehicle_profile [app:ind_admin] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-01",
+            "desc": "Native tạo hồ sơ hợp lệ",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile [app:ind_admin] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-02",
+            "desc": "Native năm sai (to<from)",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile [app:ind_admin] -> 400 luminvora_invalid_year_range",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-03",
+            "desc": "Native dòng xe không phải cấp 3",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile [app:ind_admin] -> 400 luminvora_invalid_vehicle_model",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-04",
+            "desc": "Native enum sai",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile [app:ind_admin] -> 400 luminvora_invalid_value",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-05",
+            "desc": "Native PATCH một phần làm hỏng range",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile/947 [app:ind_admin] -> 400 luminvora_invalid_year_range",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-06",
+            "desc": "Native chỉ đổi vehicle_model_id sang term sai",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile/947 [app:ind_admin] -> 400 luminvora_invalid_vehicle_model",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-07",
+            "desc": "Native DELETE bị chặn",
+            "result": "PASS",
+            "observed": "DELETE /wp/v2/az_vehicle_profile/947?… [app:ind_admin] -> 405 luminvora_delete_disabled",
+            "severity": ""
+        },
+        {
+            "id": "N-VP-08",
+            "desc": "Native trash qua status=trash",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_vehicle_profile/947 [app:ind_admin] -> 400 rest_invalid_param",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-01",
+            "desc": "Gateway tạo hồ sơ hợp lệ",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/vehicle_profile [ai:fitment] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-02",
+            "desc": "Gateway năm sai → cùng mã lỗi native",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/vehicle_profile [ai:fitment] -> 400 luminvora_invalid_year_range",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-03",
+            "desc": "Gateway dòng xe sai → cùng mã lỗi native",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/vehicle_profile [ai:fitment] -> 400 luminvora_invalid_vehicle_model",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-04",
+            "desc": "Gateway enum sai",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/vehicle_profile [ai:fitment] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-05",
+            "desc": "Gateway thiếu required",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/vehicle_profile [ai:fitment] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-06",
+            "desc": "Gateway PATCH một phần hỏng range",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/vehicle_profile/948 [ai:fitment] -> 400 luminvora_invalid_year_range",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-07",
+            "desc": "Gateway đọc hồ sơ native (shared storage)",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/resources/vehicle_profile/947 [ai:fitment] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-08",
+            "desc": "Gateway PATCH status=trash bị từ chối",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/vehicle_profile/948 [ai:fitment] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "G-VP-09",
+            "desc": "Gateway text field sanitize",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/vehicle_profile/948 [ai:fitment] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-FR-01",
+            "desc": "Gateway tạo rule",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_rule [ai:fitment] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "G-FR-02",
+            "desc": "Gateway rule trùng → 409 + existing_id",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_rule [ai:fitment] -> 409 luminvora_duplicate_fitment_rule",
+            "severity": ""
+        },
+        {
+            "id": "N-FR-01",
+            "desc": "Native rule trùng → 409 cùng mã",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_fitment_rule [app:ind_admin] -> 409 luminvora_duplicate_fitment_rule",
+            "severity": ""
+        },
+        {
+            "id": "G-FR-03",
+            "desc": "product_id trỏ tới page",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_rule [ai:fitment] -> 400 luminvora_invalid_product",
+            "severity": ""
+        },
+        {
+            "id": "G-FR-04",
+            "desc": "evidence_attachment_ids trỏ tới product",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_rule [ai:fitment] -> 400 luminvora_invalid_reference",
+            "severity": ""
+        },
+        {
+            "id": "N-FR-02",
+            "desc": "Native accessory trỏ tới page",
+            "result": "PASS",
+            "observed": "POST /wp/v2/az_fitment_rule [app:ind_admin] -> 400 luminvora_invalid_reference",
+            "severity": ""
+        },
+        {
+            "id": "N-FR-03",
+            "desc": "Native DELETE rule bị chặn",
+            "result": "PASS",
+            "observed": "DELETE /wp/v2/az_fitment_rule/949 [app:ind_admin] -> 405 luminvora_delete_disabled",
+            "severity": ""
+        },
+        {
+            "id": "BUG-DUP-01",
+            "desc": "Rule private không được tính khi kiểm tra trùng (tạo được bản trùng)",
+            "result": "PASS",
+            "observed": "private=950 then same triple publish -> 409 luminvora_duplicate_fitment_rule",
+            "severity": "medium"
+        },
+        {
+            "id": "BUG-DUP-02",
+            "desc": "Native đổi status-only bỏ qua kiểm tra trùng → 2 rule publish trùng",
+            "result": "FAIL",
+            "observed": "native status=publish on 950 -> 200 ",
+            "severity": "medium"
+        },
+        {
+            "id": "RACE-01",
+            "desc": "6 request song song cùng bộ (profile,product,position)",
+            "result": "PASS",
+            "observed": "statuses=409,201,409,409,409,409 created=1",
+            "severity": "medium"
+        },
+        {
+            "id": "N-DL-01",
+            "desc": "Native admin tạo dealer có meta",
+            "result": "PASS",
+            "observed": "POST /wp/v2/aozoom_dealer [app:ind_admin] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-02",
+            "desc": "Native lat sai",
+            "result": "PASS",
+            "observed": "POST /wp/v2/aozoom_dealer [app:ind_admin] -> 400 luminvora_invalid_coordinate",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-03",
+            "desc": "Native map http (không https)",
+            "result": "PASS",
+            "observed": "POST /wp/v2/aozoom_dealer/953 [app:ind_admin] -> 400 luminvora_invalid_url",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-04",
+            "desc": "Ẩn danh GET dealer publish: không có meta",
+            "result": "PASS",
+            "observed": "GET /wp/v2/aozoom_dealer/953 [none] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-05",
+            "desc": "Editor GET context=edit: không có meta",
+            "result": "PASS",
+            "observed": "GET /wp/v2/aozoom_dealer/953?… [app:ind_editor] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-06",
+            "desc": "Editor ghi meta dealer bị chặn",
+            "result": "PASS",
+            "observed": "POST /wp/v2/aozoom_dealer/953 [app:ind_editor] -> 403 rest_cannot_update",
+            "severity": ""
+        },
+        {
+            "id": "N-DL-07",
+            "desc": "Admin context=edit có meta",
+            "result": "PASS",
+            "observed": "GET /wp/v2/aozoom_dealer/953?… [app:ind_admin] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-01",
+            "desc": "Gateway tạo dealer draft + XSS content",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai:dealer_rw] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-02",
+            "desc": "Gateway lat sai → cùng mã native",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/dealer/954 [ai:dealer_rw] -> 400 luminvora_invalid_coordinate",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-03",
+            "desc": "Gateway map javascript: → 400",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/dealer/954 [ai:dealer_rw] -> 400 luminvora_invalid_url",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-04",
+            "desc": "Ẩn danh không thấy dealer draft",
+            "result": "PASS",
+            "observed": "GET /wp/v2/aozoom_dealer/954 [none] -> 401 rest_forbidden",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-05",
+            "desc": "Gateway không sửa được post khác loại qua dealer",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/dealer/45 [ai:dealer_rw] -> 404 omi_ai_not_found",
+            "severity": ""
+        },
+        {
+            "id": "G-DL-06",
+            "desc": "Gateway không sửa được product qua dealer",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/dealer/56 [ai:dealer_rw] -> 404 omi_ai_not_found",
+            "severity": ""
+        },
+        {
+            "id": "N-PC-01",
+            "desc": "Editor product-copies → 403",
+            "result": "PASS",
+            "observed": "GET /luminvora/v1/product-copies [app:ind_editor] -> 403 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-PC-02",
+            "desc": "Ẩn danh product-copies → 401",
+            "result": "PASS",
+            "observed": "GET /luminvora/v1/product-copies [none] -> 401 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-PC-03",
+            "desc": "Native GET copy cho page id",
+            "result": "PASS",
+            "observed": "GET /luminvora/v1/product-copies/7 [app:ind_admin] -> 404 luminvora_not_found",
+            "severity": ""
+        },
+        {
+            "id": "G-PC-01",
+            "desc": "Gateway tạo copy khi đã có → 409",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/product_copy [ai:content] -> 409 luminvora_product_copy_exists",
+            "severity": ""
+        },
+        {
+            "id": "G-PC-02",
+            "desc": "Gateway tạo copy cho page → 404",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/product_copy [ai:content] -> 404 luminvora_invalid_product",
+            "severity": ""
+        },
+        {
+            "id": "G-PC-03",
+            "desc": "Gateway đổi product_id bị chặn",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_copy/54 [ai:content] -> 400 luminvora_immutable_field",
+            "severity": ""
+        },
+        {
+            "id": "G-PC-04",
+            "desc": "Gateway content XSS (kể cả attribute block) bị lọc",
+            "result": "PASS",
+            "observed": "-> 201 <p>ok</p><img src=\"x\"><a href=\"alert(4)\">l</a><!-- wp:paragraph {\"className\":\"\\u0022\\u0026gt;\\u003cimg src=\\u0022x\\u0022\\u003e\"} --><p>b</p><!-- /wp:paragraph -->",
+            "severity": "high"
+        },
+        {
+            "id": "N-PC-04",
+            "desc": "Native PUT cùng copy (upsert dùng chung storage)",
+            "result": "PASS",
+            "observed": "-> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-01",
+            "desc": "taxonomy ngoài allowlist",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/taxonomy_copy [ai:content] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-02",
+            "desc": "term không tồn tại",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/taxonomy_copy [ai:content] -> 404 luminvora_invalid_term",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-03",
+            "desc": "term thuộc taxonomy khác (category id dưới product_cat)",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/taxonomy_copy [ai:content] -> 404 luminvora_invalid_term",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-04",
+            "desc": "Gateway tạo taxonomy copy + XSS",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/taxonomy_copy [ai:content] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-05",
+            "desc": "Tạo lại → 409",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/taxonomy_copy [ai:content] -> 409 luminvora_taxonomy_copy_exists",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-06",
+            "desc": "Đổi taxonomy khi update bị chặn",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/taxonomy_copy/product_cat:16 [ai:content] -> 400 luminvora_immutable_field",
+            "severity": ""
+        },
+        {
+            "id": "G-TC-07",
+            "desc": "ID dạng lạ",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/resources/taxonomy_copy/product_cat:16abc [ai:content] -> 404 omi_ai_not_found",
+            "severity": ""
+        },
+        {
+            "id": "RACE-02",
+            "desc": "4 create taxonomy copy song song cùng term",
+            "result": "PASS",
+            "observed": "statuses=201,409,409,409",
+            "severity": ""
+        },
+        {
+            "id": "RACE-03",
+            "desc": "4 create product copy song song cùng product",
+            "result": "FAIL",
+            "observed": "statuses=409,409,409,409",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-00",
+            "desc": "wc/v3 product có field az_collection top-level",
+            "result": "PASS",
+            "observed": "az_collection=[89,100]",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-01",
+            "desc": "wc/v3 gán az_collection",
+            "result": "PASS",
+            "observed": "PUT /wc/v3/products/56 [app:ind_admin] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-02",
+            "desc": "wc/v3 ID sai → 400, không đổi",
+            "result": "PASS",
+            "observed": "PUT /wc/v3/products/56 [app:ind_admin] -> 400 luminvora_invalid_collection",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-03",
+            "desc": "Sau 400 không lưu gì (az_collection + name)",
+            "result": "PASS",
+            "observed": "[[89,90],\"LION KING PRO\"]",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-04",
+            "desc": "wc/v3 product_cat id dùng như az_collection → 400",
+            "result": "PASS",
+            "observed": "PUT /wc/v3/products/56 [app:ind_admin] -> 400 luminvora_invalid_collection",
+            "severity": ""
+        },
+        {
+            "id": "N-COL-05",
+            "desc": "Ẩn danh wc/v3 → 401",
+            "result": "PASS",
+            "observed": "PUT /wc/v3/products/56 [none] -> 401 woocommerce_rest_cannot_edit",
+            "severity": ""
+        },
+        {
+            "id": "G-COL-01",
+            "desc": "Gateway gán [91]",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_collection/56 [ai:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-COL-02",
+            "desc": "Gateway ID sai → 400 cùng mã",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_collection/56 [ai:full] -> 400 luminvora_invalid_collection",
+            "severity": ""
+        },
+        {
+            "id": "G-COL-03",
+            "desc": "Gateway [] xóa hết",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_collection/56 [ai:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-COL-04",
+            "desc": "Gateway product_collection trên post thường → 404",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_collection/45 [ai:full] -> 404 omi_ai_not_found",
+            "severity": ""
+        },
+        {
+            "id": "N-RB-01",
+            "desc": "Rebuild ẩn danh → 401",
+            "result": "PASS",
+            "observed": "POST /luminvora/v1/fitment-cache/rebuild [none] -> 401 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-RB-02",
+            "desc": "Rebuild editor → 403",
+            "result": "PASS",
+            "observed": "POST /luminvora/v1/fitment-cache/rebuild [app:ind_editor] -> 403 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-RB-03",
+            "desc": "Rebuild shop_manager → 403",
+            "result": "PASS",
+            "observed": "POST /luminvora/v1/fitment-cache/rebuild [app:ind_shop] -> 403 luminvora_admin_only",
+            "severity": ""
+        },
+        {
+            "id": "N-RB-04",
+            "desc": "Rebuild admin → 200",
+            "result": "PASS",
+            "observed": "POST /luminvora/v1/fitment-cache/rebuild [app:ind_admin] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "G-RB-01",
+            "desc": "Gateway rebuild → 200 cùng shape",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_cache/actions/rebuild [ai:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "RACE-04",
+            "desc": "5 rebuild song song: không 500",
+            "result": "PASS",
+            "observed": "statuses=200,200,200,200,200",
+            "severity": ""
+        },
+        {
+            "id": "N-RB-05",
+            "desc": "Cache công khai đọc được sau rebuild",
+            "result": "FAIL",
+            "observed": "profiles.json -> 503",
+            "severity": ""
+        }
+    ]
+}

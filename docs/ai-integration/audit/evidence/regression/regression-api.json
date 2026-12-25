@@ -1,0 +1,621 @@
+{
+    "run": "091242-f34092",
+    "finished_at": "2026-12-25T09:16:02+00:00",
+    "pass": 102,
+    "fail": 0,
+    "skip": 0,
+    "results": [
+        {
+            "id": "CON-01",
+            "desc": "Discovery (full scope) liệt kê đúng 9 resource AOZOOM",
+            "result": "PASS",
+            "observed": "[\"collection\",\"dealer\",\"fitment_cache\",\"fitment_rule\",\"product_collection\",\"product_copy\",\"taxonomy_copy\",\"vehicle_model\",\"vehicle_profile\"]"
+        },
+        {
+            "id": "CON-02",
+            "desc": "Operations/actions trong discovery khớp registry; update chỉ PATCH",
+            "result": "PASS",
+            "observed": "[]"
+        },
+        {
+            "id": "CON-03",
+            "desc": "PUT lên item gateway không tồn tại (chỉ PATCH)",
+            "result": "PASS",
+            "observed": "404 rest_no_route"
+        },
+        {
+            "id": "CON-04",
+            "desc": "Data dictionary khớp discovery (entity, scope, operation, filter, field, required, readonly)",
+            "result": "PASS",
+            "observed": "[]"
+        },
+        {
+            "id": "AUTH-N1-anon",
+            "desc": "GET /wp/v2/az_vehicle_profile ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N1-editor",
+            "desc": "GET /wp/v2/az_vehicle_profile editor → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N1-shop",
+            "desc": "GET /wp/v2/az_vehicle_profile shop_manager → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N1-admin",
+            "desc": "GET /wp/v2/az_vehicle_profile admin → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-N2-anon",
+            "desc": "GET /wp/v2/az_fitment_rule ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N2-editor",
+            "desc": "GET /wp/v2/az_fitment_rule editor → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N2-shop",
+            "desc": "GET /wp/v2/az_fitment_rule shop_manager → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N2-admin",
+            "desc": "GET /wp/v2/az_fitment_rule admin → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-N3-anon",
+            "desc": "GET /luminvora/v1/product-copies ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N3-editor",
+            "desc": "GET /luminvora/v1/product-copies editor → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N3-shop",
+            "desc": "GET /luminvora/v1/product-copies shop_manager → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N3-admin",
+            "desc": "GET /luminvora/v1/product-copies admin → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-N4-anon",
+            "desc": "GET /luminvora/v1/taxonomy-copies ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N4-editor",
+            "desc": "GET /luminvora/v1/taxonomy-copies editor → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N4-shop",
+            "desc": "GET /luminvora/v1/taxonomy-copies shop_manager → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N4-admin",
+            "desc": "GET /luminvora/v1/taxonomy-copies admin → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-N5-anon",
+            "desc": "POST /luminvora/v1/fitment-cache/rebuild ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N5-editor",
+            "desc": "POST /luminvora/v1/fitment-cache/rebuild editor → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-N5-shop",
+            "desc": "POST /luminvora/v1/fitment-cache/rebuild shop_manager → 403",
+            "result": "PASS",
+            "observed": "403 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-AI-01",
+            "desc": "AI key không đăng nhập được vào wp/v2/az_fitment_rule",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-AI-02",
+            "desc": "AI key không gọi được luminvora/v1 rebuild",
+            "result": "PASS",
+            "observed": "401 luminvora_admin_only"
+        },
+        {
+            "id": "AUTH-SC-01",
+            "desc": "Key fitment không thấy resource dealer",
+            "result": "PASS",
+            "observed": "404 omi_ai_unknown_resource"
+        },
+        {
+            "id": "AUTH-SC-02",
+            "desc": "Key content không ghi được fitment_rule",
+            "result": "PASS",
+            "observed": "404 omi_ai_unknown_resource"
+        },
+        {
+            "id": "VP-N-01",
+            "desc": "Native tạo hồ sơ hợp lệ → 201",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "VP-N-02",
+            "desc": "Native năm sai → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_year_range"
+        },
+        {
+            "id": "VP-N-03",
+            "desc": "Native dòng xe không phải cấp 3 → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_vehicle_model"
+        },
+        {
+            "id": "VP-N-04",
+            "desc": "Native DELETE bị chặn → 405",
+            "result": "PASS",
+            "observed": "405 luminvora_delete_disabled"
+        },
+        {
+            "id": "VP-G-01",
+            "desc": "Gateway tạo hồ sơ → 201, mặc định draft",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "VP-G-02",
+            "desc": "Gateway năm sai → cùng mã lỗi native",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_year_range"
+        },
+        {
+            "id": "VP-G-03",
+            "desc": "Gateway dòng xe sai → cùng mã lỗi native",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_vehicle_model"
+        },
+        {
+            "id": "VP-G-04",
+            "desc": "Gateway thiếu required → 400",
+            "result": "PASS",
+            "observed": "400 omi_ai_invalid_payload"
+        },
+        {
+            "id": "VP-G-05",
+            "desc": "Gateway PATCH một phần làm hỏng range → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_year_range"
+        },
+        {
+            "id": "VP-G-06",
+            "desc": "Gateway đọc hồ sơ tạo bằng native (cùng storage)",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "VP-G-07",
+            "desc": "Gateway PATCH status=trash bị từ chối",
+            "result": "PASS",
+            "observed": "400 omi_ai_invalid_payload"
+        },
+        {
+            "id": "FR-01",
+            "desc": "Gateway tạo rule publish → 201",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "FR-02",
+            "desc": "Gateway tạo trùng → 409 + existing_id",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-03",
+            "desc": "Native tạo trùng → 409 cùng mã + existing_id",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-04",
+            "desc": "Gateway tạo rule private → 201",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "FR-05",
+            "desc": "Trùng với rule private (gateway, publish) → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-06",
+            "desc": "Trùng với rule private (native) → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-07",
+            "desc": "Trùng với rule draft (gateway, pending) → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-08",
+            "desc": "Native đổi status-only draft→publish của bản trùng → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-09",
+            "desc": "Gateway PATCH status-only của bản trùng → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-10",
+            "desc": "Native PATCH status private của bản trùng → 409",
+            "result": "PASS",
+            "observed": "409 luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-11",
+            "desc": "Bản trùng vẫn ở draft sau các lần bị từ chối",
+            "result": "PASS",
+            "observed": "draft"
+        },
+        {
+            "id": "FR-12",
+            "desc": "Quick Edit / wp_update_post đổi status bản trùng → 409 (wp_die)",
+            "result": "PASS",
+            "observed": "wp_die: luminvora_duplicate_fitment_rule status=draft"
+        },
+        {
+            "id": "FR-13",
+            "desc": "Khôi phục từ thùng rác vào identity đã có → 409, vẫn ở trash, giữ trash meta",
+            "result": "PASS",
+            "observed": "wp_die: luminvora_duplicate_fitment_rule status=trash"
+        },
+        {
+            "id": "FR-14",
+            "desc": "Meta box (classic editor) đổi sang identity đã có → 409 (wp_die)",
+            "result": "PASS",
+            "observed": "wp_die: luminvora_duplicate_fitment_rule"
+        },
+        {
+            "id": "FR-15",
+            "desc": "Native status-only draft→publish rule không trùng → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "FR-16",
+            "desc": "Gateway PATCH status-only rule không trùng → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "FR-17",
+            "desc": "Native DELETE rule bị chặn → 405",
+            "result": "PASS",
+            "observed": "405 luminvora_delete_disabled"
+        },
+        {
+            "id": "FR-18",
+            "desc": "8 create đồng thời (4 gateway + 4 native) cùng identity → 1×201 + 7×409 cùng existing_id",
+            "result": "PASS",
+            "observed": "status={\"201\":1,\"409\":7} existing=[962] db=1"
+        },
+        {
+            "id": "FR-19",
+            "desc": "3 cập nhật đồng thời cùng chuyển sang 1 identity trống → 1×200 + 2×409",
+            "result": "PASS",
+            "observed": "status={\"200\":1,\"409\":2} db=1"
+        },
+        {
+            "id": "FR-20",
+            "desc": "Sau các race: lock đã nhả, tạo rule mới bình thường",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "FR-21",
+            "desc": "Toàn DB: không có identity trùng (ngoài bản trùng cố ý của test)",
+            "result": "PASS",
+            "observed": "groups=0"
+        },
+        {
+            "id": "DL-N-01",
+            "desc": "Native admin tạo dealer có meta → 201",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "DL-N-02",
+            "desc": "Native lat sai → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_coordinate"
+        },
+        {
+            "id": "DL-N-03",
+            "desc": "Native map http → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_url"
+        },
+        {
+            "id": "DL-N-04",
+            "desc": "Ẩn danh GET dealer publish: không lộ meta",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "DL-N-05",
+            "desc": "Editor ghi meta dealer → 401/403",
+            "result": "PASS",
+            "observed": "403 rest_cannot_update"
+        },
+        {
+            "id": "DL-G-01",
+            "desc": "Gateway tạo dealer → 201 draft; content được WordPress core (kses) lọc",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "DL-G-02",
+            "desc": "Gateway lat sai → cùng mã native",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_coordinate"
+        },
+        {
+            "id": "DL-G-03",
+            "desc": "Gateway map javascript: → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_url"
+        },
+        {
+            "id": "DL-G-04",
+            "desc": "Gateway không sửa page qua dealer → 404",
+            "result": "PASS",
+            "observed": "404 omi_ai_not_found"
+        },
+        {
+            "id": "DL-G-05",
+            "desc": "Ẩn danh không thấy dealer draft",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "PC-G-01",
+            "desc": "Gateway tạo product copy → 201; content được core kses lọc",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "PC-G-02",
+            "desc": "Gateway tạo lại → 409 + existing_id (product) + copy_id",
+            "result": "PASS",
+            "observed": "409 luminvora_product_copy_exists"
+        },
+        {
+            "id": "PC-G-03",
+            "desc": "Gateway đổi product_id → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_immutable_field"
+        },
+        {
+            "id": "PC-G-04",
+            "desc": "Gateway tạo copy cho page → 404",
+            "result": "PASS",
+            "observed": "404 luminvora_invalid_product"
+        },
+        {
+            "id": "PC-N-01",
+            "desc": "Native PUT copy đã có → 200 cùng copy_id",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "PC-N-02",
+            "desc": "Native GET copy của page → 403/404",
+            "result": "PASS",
+            "observed": "404 luminvora_not_found"
+        },
+        {
+            "id": "PC-RACE-01",
+            "desc": "6 create đồng thời (gateway) → 1×201 + 5×409 trỏ cùng copy",
+            "result": "PASS",
+            "observed": "status={\"201\":1,\"409\":5} created=977 conflict_copy_ids=[977]"
+        },
+        {
+            "id": "PC-RACE-02",
+            "desc": "4 PUT đồng thời (native upsert) → 1×201 + 3×200 cùng copy_id",
+            "result": "PASS",
+            "observed": "status={\"200\":3,\"201\":1} copies=[978]"
+        },
+        {
+            "id": "TC-G-01",
+            "desc": "Gateway tạo taxonomy copy → 201; content được core kses lọc",
+            "result": "PASS",
+            "observed": "201"
+        },
+        {
+            "id": "TC-G-02",
+            "desc": "Gateway tạo lại → 409 + existing_id \"taxonomy:term_id\"",
+            "result": "PASS",
+            "observed": "409 luminvora_taxonomy_copy_exists"
+        },
+        {
+            "id": "TC-G-03",
+            "desc": "taxonomy ngoài allowlist → 400",
+            "result": "PASS",
+            "observed": "400 omi_ai_invalid_payload"
+        },
+        {
+            "id": "TC-G-04",
+            "desc": "term không tồn tại → 404",
+            "result": "PASS",
+            "observed": "404 luminvora_invalid_term"
+        },
+        {
+            "id": "TC-G-05",
+            "desc": "Đổi taxonomy khi update → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_immutable_field"
+        },
+        {
+            "id": "TC-RACE-01",
+            "desc": "4 create đồng thời (gateway) cùng term → 1×201 + 3×409 trỏ cùng copy",
+            "result": "PASS",
+            "observed": "status={\"201\":1,\"409\":3}"
+        },
+        {
+            "id": "TC-RACE-02",
+            "desc": "4 PUT đồng thời (native upsert) cùng term → 1×201 + 3×200 cùng copy_id",
+            "result": "PASS",
+            "observed": "status={\"200\":3,\"201\":1}"
+        },
+        {
+            "id": "COL-N-01",
+            "desc": "wc/v3 gán az_collection",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "COL-N-02",
+            "desc": "wc/v3 ID sai → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_collection"
+        },
+        {
+            "id": "COL-N-03",
+            "desc": "Sau 400 không lưu gì",
+            "result": "PASS",
+            "observed": "[[89,90]]"
+        },
+        {
+            "id": "COL-N-04",
+            "desc": "wc/v3 dùng ID product_cat → 400",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_collection"
+        },
+        {
+            "id": "COL-N-05",
+            "desc": "wc/v3 ẩn danh → 401",
+            "result": "PASS",
+            "observed": "401 woocommerce_rest_cannot_edit"
+        },
+        {
+            "id": "COL-G-01",
+            "desc": "Gateway gán [c1]",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "COL-G-02",
+            "desc": "Gateway ID sai → 400 cùng mã",
+            "result": "PASS",
+            "observed": "400 luminvora_invalid_collection"
+        },
+        {
+            "id": "COL-G-03",
+            "desc": "Gateway [] bỏ hết",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "COL-G-04",
+            "desc": "Gateway product_collection trên page → 404",
+            "result": "PASS",
+            "observed": "404 omi_ai_not_found"
+        },
+        {
+            "id": "COL-G-05",
+            "desc": "Gateway collection (chỉ đọc) list → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RB-N-01",
+            "desc": "Rebuild admin → 200 rebuilt",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RB-G-01",
+            "desc": "Gateway rebuild → 200, cùng shape native",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RB-RACE-01",
+            "desc": "5 rebuild đồng thời → chỉ 200/409, không 500",
+            "result": "PASS",
+            "observed": "status={\"200\":5}"
+        },
+        {
+            "id": "RB-P-01",
+            "desc": "Manifest công khai → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RB-P-02",
+            "desc": "profiles.json đúng version → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RB-P-03",
+            "desc": "profiles.json thiếu version → 503 (thiết kế: client phải đọc manifest trước)",
+            "result": "PASS",
+            "observed": "503"
+        },
+        {
+            "id": "CON-05",
+            "desc": "Mọi mã lỗi quan sát được trong lần chạy đều có trong data dictionary với đúng HTTP status",
+            "result": "PASS",
+            "observed": "[]"
+        },
+        {
+            "id": "SAFE-01",
+            "desc": "Rule có sẵn trước khi chạy không bị sửa (ID, status, modified)",
+            "result": "PASS",
+            "observed": "63 rules"
+        }
+    ]
+}

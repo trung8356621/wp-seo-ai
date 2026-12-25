@@ -1,0 +1,78 @@
+{
+    "RT-01 standalone (hiện tại)": {
+        "mode": "auto",
+        "is_seo_ops": false,
+        "block_cron": false,
+        "schedule": "scheduled",
+        "revisions_disabled": false,
+        "rev_opt": null
+    },
+    "RT-02 seo_ops tường minh": {
+        "mode": "seo_ops",
+        "is_seo_ops": true,
+        "block_cron": true,
+        "schedule": "pre_schedule_event_false",
+        "revisions_disabled": true,
+        "rev_opt": null
+    },
+    "RT-03 seo_ops + admin tắt chặn cron\/revisions": {
+        "mode": "seo_ops",
+        "is_seo_ops": true,
+        "block_cron": false,
+        "schedule": "scheduled",
+        "revisions_disabled": false,
+        "rev_opt": "0"
+    },
+    "RT-04 nâng cấp site có token SEO-OPS": {
+        "mode": "seo_ops",
+        "is_seo_ops": true,
+        "block_cron": true,
+        "schedule": "pre_schedule_event_false",
+        "revisions_disabled": true,
+        "rev_opt": "1",
+        "block_opt": "1",
+        "migrated": "1.1.0"
+    },
+    "RT-05 sau ghim, xóa token: giữ hành vi": {
+        "mode": "seo_ops",
+        "is_seo_ops": true,
+        "block_cron": true,
+        "schedule": "pre_schedule_event_false",
+        "revisions_disabled": true,
+        "rev_opt": "1"
+    },
+    "RT-06 nâng cấp, admin 1.0.97 đã bật revisions": {
+        "mode": "seo_ops",
+        "is_seo_ops": true,
+        "block_cron": true,
+        "schedule": "pre_schedule_event_false",
+        "revisions_disabled": false,
+        "rev_opt": "0"
+    },
+    "RT-07 site standalone (auto) sau đó nhập token SEO-OPS": {
+        "mode": "auto",
+        "is_seo_ops": true,
+        "block_cron": true,
+        "schedule": "pre_schedule_event_false",
+        "revisions_disabled": true,
+        "rev_opt": null
+    },
+    "restored": {
+        "omi_seo_ai_runtime_mode": true,
+        "omi_seo_ai_block_wp_cron": true,
+        "omi_seo_revisions_disabled": true,
+        "omi_seo_ai_runtime_migrated": true,
+        "omi_seo_read_token": true,
+        "omi_seo_write_token": true
+    },
+    "revisions_of_ind_posts": [
+        {
+            "post_parent": "908",
+            "c": "1"
+        },
+        {
+            "post_parent": "916",
+            "c": "2"
+        }
+    ]
+}

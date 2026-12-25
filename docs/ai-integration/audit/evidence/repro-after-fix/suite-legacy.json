@@ -1,0 +1,134 @@
+{
+    "suite": "suite-legacy",
+    "run_at": "2026-12-25T08:43:41+00:00",
+    "pass": 18,
+    "total": 18,
+    "results": [
+        {
+            "id": "LEG-AUTH-01",
+            "desc": "GET /omi-seo-ai/v1/heartbeat so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 401 vs 401 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-AUTH-03",
+            "desc": "GET /omi-seo-ai/v1/heartbeat so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-AUTH-05",
+            "desc": "GET /omi-seo-ai/v1/heartbeat so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 401 vs 401 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-AUTH-06",
+            "desc": "POST /omi-seo-ai/v1/posts so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 401 vs 401 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-DISC-01",
+            "desc": "GET /omi-seo-ai/v1/capabilities so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-DISC-02",
+            "desc": "GET /omi-seo-ai/v1/site-info so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-DISC-03",
+            "desc": "GET /omi-seo-ai/v1/sync/v2/profile so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-DISC-04",
+            "desc": "GET /omi-seo-ai/v1/sync/v3/discover so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-01",
+            "desc": "GET /omi-seo-ai/v1/posts/45 so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-02",
+            "desc": "GET /omi-seo-ai/v1/posts/54 so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-06",
+            "desc": "GET /omi-seo-ai/v1/taxonomies/product_cat/terms so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-08",
+            "desc": "GET /omi-seo-ai/v1/terms/product_cat/21 so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-09",
+            "desc": "POST /omi-seo-ai/v1/sync/v3/records so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 400 vs 400 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-READ-10",
+            "desc": "POST /omi-seo-ai/v1/sync/items so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 200 vs 200 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-WRITE-02",
+            "desc": "POST /omi-seo-ai/v1/posts so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 422 vs 422 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-UPD-01",
+            "desc": "GET /omi-seo-ai/v1/plugin-update/check?force_refresh=0 so với 1.0.97",
+            "result": "PASS",
+            "observed": "status 404 vs 404 shape=",
+            "severity": ""
+        },
+        {
+            "id": "LEG-VER",
+            "desc": "heartbeat plugin_version = 1.1.0",
+            "result": "PASS",
+            "observed": "plugin_version=1.1.0",
+            "severity": ""
+        },
+        {
+            "id": "LEG-WRITE-01",
+            "desc": "Tạo post draft bằng write token",
+            "result": "PASS",
+            "observed": "status 201 id=946",
+            "severity": ""
+        }
+    ]
+}

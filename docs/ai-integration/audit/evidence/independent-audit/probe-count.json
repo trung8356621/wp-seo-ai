@@ -1,0 +1,43 @@
+{
+    "suite": "probe-count",
+    "run_at": "2026-12-25T07:14:52+00:00",
+    "pass": 1,
+    "total": 5,
+    "results": [
+        {
+            "id": "CNT-01",
+            "desc": "10 request tuần tự /resources/{r} (2 handler) → giá trị bucket rate-limit",
+            "result": "FAIL",
+            "observed": "bucket=[[\"_transient_omi_ai_rl_15_29969713\",30]]",
+            "severity": "medium"
+        },
+        {
+            "id": "CNT-02",
+            "desc": "10 request tuần tự /discovery (1 handler) → giá trị bucket",
+            "result": "FAIL",
+            "observed": "bucket=[[\"_transient_omi_ai_rl_15_29969714\",20]]",
+            "severity": ""
+        },
+        {
+            "id": "CNT-03",
+            "desc": "3 key giả tuần tự trên /resources/{r} → bộ đếm thất bại",
+            "result": "FAIL",
+            "observed": "fail=[[\"_transient_omi_ai_fail_f528764d624db129b32c21fbca0cb8d6\",9]]",
+            "severity": "medium"
+        },
+        {
+            "id": "CNT-04",
+            "desc": "Số request key giả trước khi bị khóa (tài liệu: 20)",
+            "result": "FAIL",
+            "observed": "429 tại request thứ 8",
+            "severity": ""
+        },
+        {
+            "id": "CNT-05",
+            "desc": "Header Allow của route /resources/{r}",
+            "result": "PASS",
+            "observed": "allow=GET, POST",
+            "severity": ""
+        }
+    ]
+}

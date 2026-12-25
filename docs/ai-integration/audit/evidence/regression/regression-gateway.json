@@ -1,0 +1,411 @@
+{
+    "run": "090447-6eccee",
+    "finished_at": "2026-12-25T09:12:09+00:00",
+    "pass": 67,
+    "fail": 0,
+    "skip": 0,
+    "results": [
+        {
+            "id": "AUTH-01",
+            "desc": "Thiếu key → 401 omi_ai_missing_key",
+            "result": "PASS",
+            "observed": "401 omi_ai_missing_key"
+        },
+        {
+            "id": "AUTH-02",
+            "desc": "Key rác → 401 omi_ai_invalid_key",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "AUTH-03",
+            "desc": "Prefix giả → 401",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "AUTH-04",
+            "desc": "Sửa 1 ký tự secret → 401",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "AUTH-05",
+            "desc": "Key qua query string bị bỏ qua",
+            "result": "PASS",
+            "observed": "401 omi_ai_missing_key"
+        },
+        {
+            "id": "AUTH-06",
+            "desc": "Bearer hợp lệ → 200, no-store",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-07",
+            "desc": "AI key trên wp/v2/users/me → 401",
+            "result": "PASS",
+            "observed": "401 rest_not_logged_in"
+        },
+        {
+            "id": "AUTH-08",
+            "desc": "AI key trên wp/v2/settings → 401",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "AUTH-09",
+            "desc": "AI key trên route legacy omi-seo-ai → 401/403",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "AUTH-10",
+            "desc": "AI key + Basic admin: vẫn chỉ theo scope của key",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "AUTH-11",
+            "desc": "DB không lưu secret dạng plaintext",
+            "result": "PASS",
+            "observed": "plaintext rows=0"
+        },
+        {
+            "id": "SCOPE-01",
+            "desc": "Discovery chỉ liệt kê resource được cấp",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "SCOPE-02",
+            "desc": "Discovery công bố giới hạn đúng cấu hình",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "SCOPE-03",
+            "desc": "Resource ngoài scope → 404",
+            "result": "PASS",
+            "observed": "404 omi_ai_unknown_resource"
+        },
+        {
+            "id": "SCOPE-04",
+            "desc": "Resource ngoài scope (create) → 404",
+            "result": "PASS",
+            "observed": "404 omi_ai_unknown_resource"
+        },
+        {
+            "id": "SCOPE-05",
+            "desc": "Thao tác ngoài scope → 403 + required_scope",
+            "result": "PASS",
+            "observed": "403 omi_ai_scope_denied"
+        },
+        {
+            "id": "SCOPE-06",
+            "desc": "DELETE không tồn tại",
+            "result": "PASS",
+            "observed": "404 rest_no_route"
+        },
+        {
+            "id": "SCOPE-07",
+            "desc": "Method override DELETE không tồn tại",
+            "result": "PASS",
+            "observed": "404 rest_no_route"
+        },
+        {
+            "id": "SCOPE-08",
+            "desc": "Update chỉ nhận PATCH (PUT → 404)",
+            "result": "PASS",
+            "observed": "404 rest_no_route"
+        },
+        {
+            "id": "SCOPE-09",
+            "desc": "Update chỉ nhận PATCH (POST → 404)",
+            "result": "PASS",
+            "observed": "404 rest_no_route"
+        },
+        {
+            "id": "SCOPE-10",
+            "desc": "Body > 1 MB → 413",
+            "result": "PASS",
+            "observed": "413 omi_ai_payload_too_large"
+        },
+        {
+            "id": "LIFE-01",
+            "desc": "Key hợp lệ → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "LIFE-02",
+            "desc": "Thu hẹp scope có hiệu lực ngay (list → 403)",
+            "result": "PASS",
+            "observed": "403 omi_ai_scope_denied"
+        },
+        {
+            "id": "LIFE-03",
+            "desc": "Tạm tắt → 401 omi_ai_key_inactive",
+            "result": "PASS",
+            "observed": "401 omi_ai_key_inactive"
+        },
+        {
+            "id": "LIFE-04",
+            "desc": "Rotate khi đang tắt giữ trạng thái tắt",
+            "result": "PASS",
+            "observed": "status=disabled"
+        },
+        {
+            "id": "LIFE-05",
+            "desc": "Key cũ sau rotate → 401 invalid",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "LIFE-06",
+            "desc": "Key mới sau khi bật lại → 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "LIFE-07",
+            "desc": "Thu hồi → 401 ngay",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "LIFE-08",
+            "desc": "Không bật lại được key đã thu hồi",
+            "result": "PASS",
+            "observed": "status=revoked"
+        },
+        {
+            "id": "LIFE-09",
+            "desc": "Không rotate được key đã thu hồi",
+            "result": "PASS",
+            "observed": "omi_ai_connection_not_rotatable"
+        },
+        {
+            "id": "RATE-01",
+            "desc": "10 request tuần tự /resources/{r} → bộ đếm = 10 (đếm 1 lần/request)",
+            "result": "PASS",
+            "observed": "bucket=10"
+        },
+        {
+            "id": "RATE-02",
+            "desc": "5 request /discovery → bộ đếm = 5",
+            "result": "PASS",
+            "observed": "bucket=5"
+        },
+        {
+            "id": "RATE-03",
+            "desc": "150 request đồng thời (giới hạn 120/phút): bộ đếm nguyên tử, số 429 = phần vượt 120 của từng cửa sổ",
+            "result": "PASS",
+            "observed": "status={\"200\":149,\"429\":1} hits_per_window={\"1798189560\":121,\"1798189620\":29} preset=0 expected_429=1 elapsed=72.1s"
+        },
+        {
+            "id": "RATE-03b",
+            "desc": "60 request đồng thời khi cửa sổ đã có 100 hit → 20×200 + 40×429",
+            "result": "PASS",
+            "observed": "status={\"200\":20,\"429\":40} hits_per_window={\"1798189680\":160} preset=100 expected_429=40 elapsed=29.4s"
+        },
+        {
+            "id": "RATE-04",
+            "desc": "429 có Retry-After trong (0, 60] và mã omi_ai_rate_limited",
+            "result": "PASS",
+            "observed": "retry_after=[1,48,47,46,45,44,43,42,41,40,39,38,37,36,35,34,32,33,31,30,29]"
+        },
+        {
+            "id": "RATE-05",
+            "desc": "Kết nối khác cùng IP không bị ảnh hưởng",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RATE-06",
+            "desc": "Kết nối đã hết lượt → 429",
+            "result": "PASS",
+            "observed": "429 omi_ai_rate_limited"
+        },
+        {
+            "id": "RATE-07",
+            "desc": "Rotate không đặt lại bộ đếm (key mới vẫn 429 trong cửa sổ)",
+            "result": "PASS",
+            "observed": "429 omi_ai_rate_limited"
+        },
+        {
+            "id": "RATE-08",
+            "desc": "Revoke: key bị từ chối bằng 401, không dùng được để vượt giới hạn",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "RATE-09",
+            "desc": "40 key giả đồng thời từ 1 IP → đúng 30×401 + 10×429",
+            "result": "PASS",
+            "observed": "401=30 429=10"
+        },
+        {
+            "id": "RATE-10",
+            "desc": "429 chưa xác thực có Retry-After ≤ cửa sổ",
+            "result": "PASS",
+            "observed": "ok"
+        },
+        {
+            "id": "RATE-11",
+            "desc": "Sau flood key giả: key hợp lệ cùng IP vẫn 200 (không DoS chéo)",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RATE-12",
+            "desc": "Key hợp lệ thứ hai cùng IP vẫn 200",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "RATE-13",
+            "desc": "Thiếu key cũng bị giới hạn (429)",
+            "result": "PASS",
+            "observed": "429 omi_ai_too_many_failures"
+        },
+        {
+            "id": "RATE-14",
+            "desc": "X-Forwarded-For giả không thoát được giới hạn (không có proxy tin cậy)",
+            "result": "PASS",
+            "observed": "429 omi_ai_too_many_failures"
+        },
+        {
+            "id": "RATE-16",
+            "desc": "120 request đồng thời từ 1 IP: 40 key giả + 2×40 key hợp lệ → key giả 30×401+10×429, key hợp lệ 100% 200",
+            "result": "PASS",
+            "observed": "fake={\"401\":30,\"429\":10} peer={\"200\":40} read={\"200\":40}"
+        },
+        {
+            "id": "RATE-15",
+            "desc": "Có proxy tin cậy: IP khách lấy từ X-Forwarded-For (bộ đếm riêng)",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        },
+        {
+            "id": "AUDIT-01",
+            "desc": "50 request ẩn danh → chỉ ghi 31 dòng audit/cửa sổ",
+            "result": "PASS",
+            "observed": "added=31 expected=31 windows=1"
+        },
+        {
+            "id": "AUDIT-02",
+            "desc": "Route không tồn tại dưới omi-ai/v1 cũng bị giới hạn ghi log",
+            "result": "PASS",
+            "observed": "added=31 expected=31 windows=1"
+        },
+        {
+            "id": "AUDIT-03",
+            "desc": "Request hợp lệ được ghi với key_prefix, IP đã che",
+            "result": "PASS",
+            "observed": "{\"connection_id\":\"22\",\"key_prefix\":\"597d0eba\",\"route\":\"\\/omi-ai\\/v1\\/discovery\",\"ip\":\"127.0.0.0\"}"
+        },
+        {
+            "id": "AUDIT-04",
+            "desc": "Audit log không chứa secret của key",
+            "result": "PASS",
+            "observed": "matches=0"
+        },
+        {
+            "id": "RT-01",
+            "desc": "Auto, chưa có token → độc lập, không can thiệp",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":false,\"cron\":false,\"revisions\":false}"
+        },
+        {
+            "id": "RT-02",
+            "desc": "Auto + admin nhập token SEO-OPS → đồng bộ, KHÔNG chặn cron/revisions",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":false,\"revisions\":false}"
+        },
+        {
+            "id": "RT-03",
+            "desc": "SEO-OPS tường minh → chặn cron, tắt revisions (hành vi cũ)",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":true,\"revisions\":true}"
+        },
+        {
+            "id": "RT-04",
+            "desc": "SEO-OPS + admin tắt từng mục",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":false,\"revisions\":false}"
+        },
+        {
+            "id": "RT-05",
+            "desc": "Độc lập tường minh + token → không đồng bộ, không can thiệp",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":false,\"cron\":false,\"revisions\":false}"
+        },
+        {
+            "id": "RT-06",
+            "desc": "Độc lập + admin chủ động bật chặn cron",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":false,\"cron\":true,\"revisions\":false}"
+        },
+        {
+            "id": "RT-07",
+            "desc": "Nâng cấp 1.0.97 có token SEO-OPS → ghim seo_ops, giữ chặn cron/tắt revisions",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":true,\"revisions\":true,\"mode\":\"seo_ops\"}"
+        },
+        {
+            "id": "RT-08",
+            "desc": "Sau khi ghim, xóa token không đổi hành vi",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":true,\"revisions\":true}"
+        },
+        {
+            "id": "RT-09",
+            "desc": "Nâng cấp khi admin 1.0.97 đã bật revisions → giữ revisions",
+            "result": "PASS",
+            "observed": "{\"seo_ops\":true,\"cron\":true,\"revisions\":false}"
+        },
+        {
+            "id": "RT-10",
+            "desc": "Wp_Cron_Disabler / Revision_Manager theo Runtime_Mode (auto + token: không can thiệp)",
+            "result": "PASS",
+            "observed": "cron=false"
+        },
+        {
+            "id": "LEG-01",
+            "desc": "Route legacy với key AI → 401/403",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "LEG-02",
+            "desc": "Chưa cấu hình token: Bearer bất kỳ → 401/403",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "LEG-03",
+            "desc": "Chưa cấu hình token: Bearer rỗng → 401/403",
+            "result": "PASS",
+            "observed": "401 rest_forbidden"
+        },
+        {
+            "id": "LEG-04",
+            "desc": "Token read legacy vẫn hoạt động (tương thích ngược)",
+            "result": "PASS",
+            "observed": "200"
+        },
+        {
+            "id": "LEG-05",
+            "desc": "Token legacy trên omi-ai/v1 → 401",
+            "result": "PASS",
+            "observed": "401 omi_ai_missing_key"
+        },
+        {
+            "id": "LEG-06",
+            "desc": "Token write legacy không thay được key AI (X-Omi-AI-Key)",
+            "result": "PASS",
+            "observed": "401 omi_ai_invalid_key"
+        }
+    ]
+}

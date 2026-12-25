@@ -1,0 +1,57 @@
+{
+    "suite": "suite-abuse",
+    "run_at": "2026-12-25T08:49:27+00:00",
+    "pass": 5,
+    "total": 7,
+    "results": [
+        {
+            "id": "RACE-03b",
+            "desc": "4 create product copy song song (product 222): một bản ghi duy nhất",
+            "result": "PASS",
+            "observed": "statuses=409,409,201,409 distinct_copy_ids=[961]",
+            "severity": ""
+        },
+        {
+            "id": "RB-PUB-01",
+            "desc": "manifest + profiles.json?version đọc công khai, có ETag",
+            "result": "PASS",
+            "observed": "manifest=200 profiles=200 etag=\"bddd471017a05ac93c8b1ce3a7efa974d7702a8f43330c8b83cf58470459935b\"",
+            "severity": ""
+        },
+        {
+            "id": "AUD-01",
+            "desc": "Request không key vẫn ghi audit (connection_id=0) — tăng không giới hạn",
+            "result": "FAIL",
+            "observed": "rows 2365 -> 2395 (+30) sau 30 request ẩn danh; last={\"connection_id\":\"0\",\"key_prefix\":\"\",\"method\":\"GET\",\"route\":\"\\/omi-ai\\/v1\\/discovery\",\"operation\":\"discovery\",\"object_id\":\"0\",\"status\":\"401\",\"outcome\":\"denied\",\"error_code\":\"omi_ai_missing_key\",\"ip\":\"127.0.0.0\"}",
+            "severity": "low"
+        },
+        {
+            "id": "LOCK-01",
+            "desc": "22 key giả từ 1 IP → key hợp lệ của kết nối KHÁC cũng bị 429 (DoS chéo tenant)",
+            "result": "PASS",
+            "observed": "fake statuses=401 | full=200  | dealer_read=200",
+            "severity": "medium"
+        },
+        {
+            "id": "LOCK-02",
+            "desc": "Khóa theo REMOTE_ADDR (sau proxy/tunnel = IP proxy chung)",
+            "result": "PASS",
+            "observed": "{\"2\":[\"omi_ai_fail_u:*@1798188300\",\"22\"],\"3\":[\"omi_ai_fail_u:f528764d624db129b32c21fbca0cb8d6@1798188300\",\"22\"]}",
+            "severity": ""
+        },
+        {
+            "id": "RL-01",
+            "desc": "150 request/phút song song trên 1 kết nối (giới hạn 120)",
+            "result": "FAIL",
+            "observed": "200=150 429=0 other=0 bucket=[\"107\",\"43\"]",
+            "severity": "low"
+        },
+        {
+            "id": "RL-02",
+            "desc": "Rate limit tách theo kết nối (key khác vẫn 200)",
+            "result": "PASS",
+            "observed": "full=200",
+            "severity": ""
+        }
+    ]
+}

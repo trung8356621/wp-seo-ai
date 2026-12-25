@@ -1,0 +1,379 @@
+{
+    "suite": "suite-auth",
+    "run_at": "2026-12-25T08:42:35+00:00",
+    "pass": 53,
+    "total": 53,
+    "results": [
+        {
+            "id": "AU-01",
+            "desc": "Thiếu key",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [none] -> 401 omi_ai_missing_key",
+            "severity": ""
+        },
+        {
+            "id": "AU-02",
+            "desc": "Key sai định dạng",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [garbage] -> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "AU-03",
+            "desc": "Prefix không tồn tại",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [fake] -> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "AU-04",
+            "desc": "Key đúng qua X-Omi-AI-Key",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "AU-05",
+            "desc": "Key đúng qua Bearer",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [bearer:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "AU-06",
+            "desc": "Key qua query string bị bỏ qua",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery?… [none] -> 401 omi_ai_missing_key",
+            "severity": ""
+        },
+        {
+            "id": "AU-07",
+            "desc": "Đúng prefix, sai 1 ký tự secret",
+            "result": "PASS",
+            "observed": "-> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "AU-08",
+            "desc": "Discovery có Cache-Control no-store",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:full] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "X-01",
+            "desc": "AI key full trên /omi-seo-ai/v1/heartbeat",
+            "result": "PASS",
+            "observed": "GET /omi-seo-ai/v1/heartbeat [bearer:full] -> 401 rest_forbidden",
+            "severity": "critical"
+        },
+        {
+            "id": "X-02",
+            "desc": "AI key full trên /omi-seo-ai/v1/plugin-update/install",
+            "result": "PASS",
+            "observed": "POST /omi-seo-ai/v1/plugin-update/install [bearer:full] -> 401 rest_forbidden",
+            "severity": "critical"
+        },
+        {
+            "id": "X-03",
+            "desc": "AI key full trên /omi-seo-ai/v1/attachments/delete",
+            "result": "PASS",
+            "observed": "POST /omi-seo-ai/v1/attachments/delete [bearer:full] -> 401 rest_forbidden",
+            "severity": "critical"
+        },
+        {
+            "id": "X-04",
+            "desc": "AI key full trên /wp/v2/users?context=edit",
+            "result": "PASS",
+            "observed": "GET /wp/v2/users?… [bearer:full] -> 401 rest_forbidden_context",
+            "severity": "critical"
+        },
+        {
+            "id": "X-05",
+            "desc": "AI key full trên /wp/v2/settings",
+            "result": "PASS",
+            "observed": "POST /wp/v2/settings [bearer:full] -> 401 rest_forbidden",
+            "severity": "critical"
+        },
+        {
+            "id": "X-06",
+            "desc": "AI key full trên /wc/v3/products",
+            "result": "PASS",
+            "observed": "GET /wc/v3/products [bearer:full] -> 401 woocommerce_rest_cannot_view",
+            "severity": "critical"
+        },
+        {
+            "id": "X-07",
+            "desc": "AI key full trên /luminvora/v1/product-copies",
+            "result": "PASS",
+            "observed": "GET /luminvora/v1/product-copies [bearer:full] -> 401 luminvora_admin_only",
+            "severity": "critical"
+        },
+        {
+            "id": "X-08",
+            "desc": "AI key full trên /luminvora/v1/fitment-cache/rebuild",
+            "result": "PASS",
+            "observed": "POST /luminvora/v1/fitment-cache/rebuild [bearer:full] -> 401 luminvora_admin_only",
+            "severity": "critical"
+        },
+        {
+            "id": "X-09",
+            "desc": "AI key full trên /wp/v2/az_vehicle_profile",
+            "result": "PASS",
+            "observed": "GET /wp/v2/az_vehicle_profile [bearer:full] -> 401 luminvora_admin_only",
+            "severity": "critical"
+        },
+        {
+            "id": "X-10",
+            "desc": "AI key full trên /wp/v2/media/23?force=true",
+            "result": "PASS",
+            "observed": "DELETE /wp/v2/media/23?… [bearer:full] -> 401 rest_cannot_delete",
+            "severity": "critical"
+        },
+        {
+            "id": "X-11",
+            "desc": "AI key full trên /wp/v2/aozoom_dealer?status=draft",
+            "result": "PASS",
+            "observed": "GET /wp/v2/aozoom_dealer?… [bearer:full] -> 400 rest_invalid_param",
+            "severity": "critical"
+        },
+        {
+            "id": "X-12",
+            "desc": "Legacy read token trên omi-ai/v1",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [legacy_read] -> 401 omi_ai_missing_key",
+            "severity": ""
+        },
+        {
+            "id": "X-13",
+            "desc": "Legacy write token trên omi-ai/v1 POST",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [legacy_write] -> 401 omi_ai_missing_key",
+            "severity": ""
+        },
+        {
+            "id": "X-14",
+            "desc": "Legacy read token vẫn chạy omi-seo-ai/v1 (tương thích)",
+            "result": "PASS",
+            "observed": "GET /omi-seo-ai/v1/heartbeat [legacy_read] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "X-15",
+            "desc": "Legacy routes đóng khi token trống",
+            "result": "PASS",
+            "observed": "GET /omi-seo-ai/v1/heartbeat [none] -> 401 rest_forbidden",
+            "severity": ""
+        },
+        {
+            "id": "PE-01",
+            "desc": "AI key dealer_read + Basic admin: vẫn chỉ dealer scope",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai+app:dealer_read/ind_admin] -> 403 omi_ai_scope_denied",
+            "severity": ""
+        },
+        {
+            "id": "PE-02",
+            "desc": "AI key dealer_read + admin: discovery chỉ 1 resource",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai+app:dealer_read/ind_admin] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "PE-03",
+            "desc": "Dealer tạo bởi AI có post_author=0",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai:dealer_rw] -> 201",
+            "severity": ""
+        },
+        {
+            "id": "SC-01",
+            "desc": "dealer_read: discovery chỉ dealer",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:dealer_read] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "SC-02",
+            "desc": "dealer_read: resource khác → 404 ẩn",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/resources/fitment_rule [ai:dealer_read] -> 404 omi_ai_unknown_resource",
+            "severity": ""
+        },
+        {
+            "id": "SC-03",
+            "desc": "dealer_read: create dealer → 403 + required_scope",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai:dealer_read] -> 403 omi_ai_scope_denied",
+            "severity": ""
+        },
+        {
+            "id": "SC-04",
+            "desc": "dealer_read: update dealer → 403",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/dealer/945 [ai:dealer_read] -> 403 omi_ai_scope_denied",
+            "severity": ""
+        },
+        {
+            "id": "SC-05",
+            "desc": "fitment: không rebuild được (action scope riêng)",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/fitment_cache/actions/rebuild [ai:fitment] -> 404 omi_ai_unknown_resource",
+            "severity": ""
+        },
+        {
+            "id": "SC-06",
+            "desc": "content: product_collection update → 404",
+            "result": "PASS",
+            "observed": "PATCH /omi-ai/v1/resources/product_collection/54 [ai:content] -> 404 omi_ai_unknown_resource",
+            "severity": ""
+        },
+        {
+            "id": "SC-07",
+            "desc": "Resource không đăng ký",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/updater/actions/install [ai:full] -> 404 omi_ai_unknown_resource",
+            "severity": ""
+        },
+        {
+            "id": "SC-08",
+            "desc": "DELETE không tồn tại trong gateway",
+            "result": "PASS",
+            "observed": "DELETE /omi-ai/v1/resources/dealer/945 [ai:full] -> 404 rest_no_route",
+            "severity": ""
+        },
+        {
+            "id": "SC-09",
+            "desc": "_method=DELETE override",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer/945?… [ai:full] -> 404 rest_no_route",
+            "severity": ""
+        },
+        {
+            "id": "SC-10",
+            "desc": "X-HTTP-Method-Override: DELETE",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer/945 [ai:full] -> 404 rest_no_route",
+            "severity": ""
+        },
+        {
+            "id": "SC-11",
+            "desc": "Body không đổi được resource",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai:dealer_rw] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "SC-12",
+            "desc": "Action tên \"list\"/\"read\" không thể bypass",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer/actions/read [ai:dealer_read] -> 405 omi_ai_operation_not_supported",
+            "severity": ""
+        },
+        {
+            "id": "SC-13",
+            "desc": "Readonly field id bị từ chối",
+            "result": "PASS",
+            "observed": "POST /omi-ai/v1/resources/dealer [ai:dealer_rw] -> 400 omi_ai_invalid_payload",
+            "severity": ""
+        },
+        {
+            "id": "LC-01",
+            "desc": "lifecycle key hoạt động",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/resources/dealer [ai:lifecycle] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "LC-02",
+            "desc": "Thu hẹp scope có hiệu lực ngay",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/resources/dealer [ai:lifecycle] -> 404 omi_ai_unknown_resource",
+            "severity": ""
+        },
+        {
+            "id": "LC-03",
+            "desc": "Scope không đăng ký không cấp quyền thêm",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "LC-04",
+            "desc": "Key disabled → 401 inactive",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 401 omi_ai_key_inactive",
+            "severity": ""
+        },
+        {
+            "id": "LC-05",
+            "desc": "Rotate key disabled: key mới vẫn disabled",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 401 omi_ai_key_inactive",
+            "severity": ""
+        },
+        {
+            "id": "LC-06",
+            "desc": "Enable lại: key mới 200",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 200",
+            "severity": ""
+        },
+        {
+            "id": "LC-07",
+            "desc": "Key cũ sau rotate → 401",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle_old] -> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "LC-08",
+            "desc": "Revoke → 401 ngay",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "LC-09",
+            "desc": "Revoked không bật lại được",
+            "result": "PASS",
+            "observed": "{\"key_prefix\":\"c8b35d86\",\"status\":\"revoked\",\"revoked_at\":\"2026-12-25 08:42:17\"}",
+            "severity": ""
+        },
+        {
+            "id": "LC-10",
+            "desc": "Revoked không rotate được",
+            "result": "PASS",
+            "observed": "{\"action\":\"rotate\",\"error\":\"omi_ai_connection_not_rotatable\"}",
+            "severity": ""
+        },
+        {
+            "id": "LC-11",
+            "desc": "Revoked key sau thử rotate vẫn 401",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:lifecycle] -> 401 omi_ai_invalid_key",
+            "severity": ""
+        },
+        {
+            "id": "LC-12",
+            "desc": "Không có secret plaintext trong options/connections/audit/postmeta",
+            "result": "PASS",
+            "observed": "[]",
+            "severity": ""
+        },
+        {
+            "id": "LC-13",
+            "desc": "Tắt AI Integration → namespace biến mất",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:full] -> 404 rest_no_route",
+            "severity": ""
+        },
+        {
+            "id": "LC-14",
+            "desc": "Bật lại → key cũ còn hiệu lực",
+            "result": "PASS",
+            "observed": "GET /omi-ai/v1/discovery [ai:full] -> 200",
+            "severity": ""
+        }
+    ]
+}
