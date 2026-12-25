@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       TVH SEO AI Bridge
  * Description:       Kết nối WordPress với Laravel Omnichannel Backend để đồng bộ nội dung TVH SEO AI.
- * Version:           1.0.96
+ * Version:           1.1.0
  * Author:            TVH
  */
 
@@ -41,7 +41,7 @@ if (defined('OMI_SEO_AI_BRIDGE_LOADED')) {
 }
 
 define('OMI_SEO_AI_BRIDGE_LOADED', true);
-define('OMI_SEO_AI_BRIDGE_VERSION', '1.0.96');
+define('OMI_SEO_AI_BRIDGE_VERSION', '1.1.0');
 define('OMI_SEO_AI_BRIDGE_SLUG', 'wp-seo-ai');
 define('OMI_SEO_AI_BRIDGE_OPTION_READ', 'omi_seo_read_token');
 define('OMI_SEO_AI_BRIDGE_OPTION_WRITE', 'omi_seo_write_token');
@@ -101,9 +101,12 @@ require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-revision-manager.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-wp-cron-disabler.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-missed-schedule-fixer.php';
 require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-plugin-updater.php';
+require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/class-runtime-mode.php';
+require_once OMI_SEO_AI_BRIDGE_PATH . 'includes/ai-integration/bootstrap.php';
 
 add_action('plugins_loaded', static function (): void {
     omi_seo_ai_bridge_maybe_migrate_laravel_url_options();
+    \OmiSeoAiBridge\Runtime_Mode::migrate();
     \OmiSeoAiBridge\Plugin_Updater::boot(__FILE__);
 }, 20);
 
@@ -113,21 +116,30 @@ add_action('rest_api_init', static function (): void {
 });
 
 add_action('init', static function (): void {
-    \OmiSeoAiBridge\Taxonomy_Catalog::register();
-    \OmiSeoAiBridge\Laravel_Push_Sync::register();
-    \OmiSeoAiBridge\Site_Sync_Change_Log::register();
-    \OmiSeoAiBridge\Site_Sync_Outbox::register();
-    \OmiSeoAiBridge\Sync_Exclusions::register();
-    \OmiSeoAiBridge\Local_Seo_Engine::register();
-    \OmiSeoAiBridge\Post_Analysis_Service::register();
+    $seoOps = \OmiSeoAiBridge\Runtime_Mode::is_seo_ops();
+    if ($seoOps) {
+        \OmiSeoAiBridge\Taxonomy_Catalog::register();
+        \OmiSeoAiBridge\Laravel_Push_Sync::register();
+        \OmiSeoAiBridge\Site_Sync_Change_Log::register();
+        \OmiSeoAiBridge\Site_Sync_Outbox::register();
+        \OmiSeoAiBridge\Sync_Exclusions::register();
+        \OmiSeoAiBridge\Local_Seo_Engine::register();
+        \OmiSeoAiBridge\Post_Analysis_Service::register();
+    }
     \OmiSeoAiBridge\Faq_Shortcode::register();
     \OmiSeoAiBridge\Cta_Shortcode::register();
     \OmiSeoAiBridge\Rank_Math_Faq_Schema::register();
-    \OmiSeoAiBridge\Virtual_Comments::register();
-    \OmiSeoAiBridge\Admin_Frontend_Edit_Link::register();
+    if ($seoOps) {
+        \OmiSeoAiBridge\Virtual_Comments::register();
+        \OmiSeoAiBridge\Admin_Frontend_Edit_Link::register();
+    } else {
+        \OmiSeoAiBridge\Runtime_Mode::register_lazy_frontend_assets();
+    }
     \OmiSeoAiBridge\Redirection_Manager::register();
     \OmiSeoAiBridge\Revision_Manager::register();
-    \OmiSeoAiBridge\Wp_Cron_Disabler::register();
+    if (\OmiSeoAiBridge\Wp_Cron_Disabler::is_disabled()) {
+        \OmiSeoAiBridge\Wp_Cron_Disabler::register();
+    }
     \OmiSeoAiBridge\Missed_Schedule_Fixer::register();
 });
 
@@ -147,6 +159,7 @@ add_action('admin_menu', static function (): void {
         'omi-seo-ai-redirections' => __('Chuyển hướng', 'omi-seo-ai-bridge'),
         'omi-seo-ai-repair-images' => __('Sửa ảnh phụ', 'omi-seo-ai-bridge'),
         'omi-seo-ai-revision-cleanup' => __('Revision', 'omi-seo-ai-bridge'),
+        'omi-seo-ai-integration' => __('AI Integration', 'omi-seo-ai-bridge'),
     ] as $slug => $label) {
         add_submenu_page(
             'omi-seo-ai',
@@ -187,6 +200,7 @@ function omi_seo_ai_bridge_admin_slugs(): array
         'redirections' => 'omi-seo-ai-redirections',
         'repair-images' => 'omi-seo-ai-repair-images',
         'revision-cleanup' => 'omi-seo-ai-revision-cleanup',
+        'ai-integration' => 'omi-seo-ai-integration',
     ];
 }
 
@@ -290,6 +304,9 @@ add_action('wp_ajax_omi_repair_image_variants', static function (): void {
 });
 
 add_action('wp_enqueue_scripts', static function (): void {
+    if (! \OmiSeoAiBridge\Runtime_Mode::is_seo_ops()) {
+        return;
+    }
     wp_enqueue_style(
         'omi-seo-ai-align-fix',
         OMI_SEO_AI_BRIDGE_URL . 'assets/css/omi-align-fix.css',
@@ -474,6 +491,10 @@ function omi_seo_ai_bridge_render_admin_page(): void
     }
     if ($view === 'revision-cleanup') {
         include OMI_SEO_AI_BRIDGE_PATH . 'views/revision-cleanup.php';
+        return;
+    }
+    if ($view === 'ai-integration') {
+        include OMI_SEO_AI_BRIDGE_PATH . 'views/ai-integration.php';
         return;
     }
 

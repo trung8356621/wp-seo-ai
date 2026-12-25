@@ -20,7 +20,8 @@ $disabled = \OmiSeoAiBridge\Revision_Manager::is_disabled();
     <div class="omi-seo-ai-bridge-card">
         <h2>Dọn dẹp Revision cũ</h2>
         <p class="omi-seo-ai-bridge-subtitle">
-            Plugin TVH SEO AI đã tắt revision WordPress mặc định để giảm tải database.
+            Ở chế độ SEO-OPS, plugin TVH SEO AI tắt revision WordPress để giảm tải database
+            (đổi tại trang AI Integration → Chế độ vận hành).
             Trang này giúp xóa các bản revision còn sót lại từ trước.
         </p>
 

@@ -429,8 +429,16 @@ final class Admin_Frontend_Edit_Link
         return $postId === (int) get_queried_object_id();
     }
 
+    /**
+     * Cổng quyền duy nhất cho mọi điểm render nút trên frontend (the_title, archive title, WC, footer).
+     * Khách / user không có quyền sửa: không sinh HTML, không lộ URL Laravel hay connection hash.
+     */
     private static function buildButtonHtml(): string
     {
+        if (! self::shouldOfferButton()) {
+            return '';
+        }
+
         $context = self::resolveContext();
         if ($context === null) {
             return '';

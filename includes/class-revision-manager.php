@@ -23,7 +23,7 @@ final class Revision_Manager
 
     public static function is_disabled(): bool
     {
-        return get_option(self::OPTION_DISABLED, '1') === '1';
+        return Runtime_Mode::revisions_disabled();
     }
 
     public static function disable_core_revisions(): void

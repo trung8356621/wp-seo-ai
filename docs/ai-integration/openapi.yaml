@@ -1,0 +1,307 @@
+openapi: 3.1.0
+info:
+  title: WP SEO AI Bridge — AI Integration gateway
+  version: 1.1.0
+  description: |
+    Gateway generic `omi-ai/v1`. Resource cụ thể do plugin khác đăng ký (xem `GET /discovery`).
+    Đặc tả resource AOZOOM: `luminvora-wp/docs/api/openapi.yaml`.
+    Mọi response có `Cache-Control: no-store`. Không có thao tác xóa. Cập nhật chỉ dùng `PATCH`.
+
+    Giới hạn (đếm nguyên tử trong DB, 1 lần cho mỗi HTTP request):
+    - Key hợp lệ: 120 request / cửa sổ cố định 60 giây / kết nối. Rotate giữ nguyên bộ đếm.
+    - Request không có key hợp lệ (thiếu, sai, đã tắt/thu hồi, route lạ): 30 / 300 giây / IP và 600 / 300 giây toàn site.
+      Không bao giờ chặn key hợp lệ dùng chung IP.
+    - 429 luôn kèm header `Retry-After` (giây) và `data.retry_after`.
+servers:
+  - url: https://{host}/wp-json/omi-ai/v1
+    variables:
+      host:
+        default: shop.example
+security:
+  - AiKeyHeader: []
+  - AiKeyBearer: []
+components:
+  securitySchemes:
+    AiKeyHeader:
+      type: apiKey
+      in: header
+      name: X-Omi-AI-Key
+      description: "Key dạng omiai_<8 hex>_<43 base64url>. Không gửi qua query string."
+    AiKeyBearer:
+      type: http
+      scheme: bearer
+      description: "Authorization: Bearer omiai_…"
+  parameters:
+    Resource:
+      name: resource
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[a-z][a-z0-9_]{1,47}$' }
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9_.:-]{1,64}$' }
+    Action:
+      name: action
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[a-z][a-z0-9_]{1,47}$' }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PerPage:
+      name: per_page
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+  schemas:
+    Error:
+      type: object
+      required: [code, message, data]
+      properties:
+        code: { type: string, examples: [omi_ai_scope_denied] }
+        message: { type: string }
+        data:
+          type: object
+          properties:
+            status: { type: integer }
+            required_scope: { type: string, description: Có khi 403 omi_ai_scope_denied }
+            retry_after: { type: integer, description: Có khi 429; bằng header Retry-After }
+            existing_id:
+              oneOf: [{ type: integer }, { type: string }]
+              description: Có khi 409 vì bản ghi đã tồn tại; ID resource của bản ghi đó (tùy resource)
+            copy_id: { type: integer, description: Có khi 409 của resource nội dung (ID bài nội dung đang có) }
+            errors:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  code: { type: string, enum: [omi_ai_unknown_field, omi_ai_readonly_field, omi_ai_invalid_value, omi_ai_missing_field, omi_ai_unknown_filter] }
+                  message: { type: string }
+    FieldSchema:
+      type: object
+      properties:
+        type: { type: string, enum: [string, integer, number, boolean, array, object] }
+        enum: { type: array }
+        items: { type: object }
+        minimum: { type: number }
+        maximum: { type: number }
+        maxLength: { type: integer }
+        description: { type: string }
+        readonly: { type: boolean }
+        required: { type: boolean, description: Bắt buộc khi tạo }
+        relation: { type: string, description: Id resource liên quan }
+    Discovery:
+      type: object
+      properties:
+        api: { type: string, const: omi-ai/v1 }
+        plugin_version: { type: string }
+        site:
+          type: object
+          properties:
+            name: { type: string }
+            url: { type: string, format: uri }
+            timezone: { type: string }
+            locale: { type: string }
+        connection:
+          type: object
+          properties:
+            id: { type: integer }
+            label: { type: string }
+            key_prefix: { type: string }
+            scopes: { type: array, items: { type: string } }
+        limits:
+          type: object
+          properties:
+            requests_per_minute: { type: integer, description: Theo kết nối, cửa sổ cố định 60 giây }
+            max_per_page: { type: integer }
+            max_body_bytes: { type: integer }
+            unauthenticated_per_ip:
+              type: object
+              properties:
+                requests: { type: integer }
+                window_seconds: { type: integer }
+        resources:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              description: { type: string }
+              operations:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name: { type: string, enum: [list, get, create, update] }
+                    method: { type: string }
+                    path: { type: string }
+                    scope: { type: string }
+              actions:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name: { type: string }
+                    label: { type: string }
+                    description: { type: string }
+                    method: { type: string, const: POST }
+                    path: { type: string }
+                    scope: { type: string }
+                    fields: { type: object, additionalProperties: { $ref: '#/components/schemas/FieldSchema' } }
+              fields: { type: object, additionalProperties: { $ref: '#/components/schemas/FieldSchema' } }
+              filters: { type: object, additionalProperties: { $ref: '#/components/schemas/FieldSchema' } }
+              relationships:
+                type: object
+                additionalProperties:
+                  type: object
+                  properties:
+                    resource: { type: string }
+                    field: { type: string }
+                    cardinality: { type: string, enum: [one, many] }
+                    description: { type: string }
+    ItemEnvelope:
+      type: object
+      properties:
+        data: { type: object, description: Bản ghi theo fields của resource }
+    ListEnvelope:
+      type: object
+      properties:
+        data: { type: array, items: { type: object } }
+        meta:
+          type: object
+          properties:
+            page: { type: integer }
+            per_page: { type: integer }
+            total: { type: integer }
+            total_pages: { type: integer }
+  responses:
+    Unauthorized:
+      description: "omi_ai_missing_key | omi_ai_invalid_key | omi_ai_key_inactive"
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: omi_ai_scope_denied
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: "omi_ai_unknown_resource (resource không tồn tại hoặc không được cấp scope) | omi_ai_not_found"
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotSupported:
+      description: omi_ai_operation_not_supported
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    BadRequest:
+      description: "omi_ai_invalid_query | omi_ai_invalid_json | omi_ai_invalid_payload | omi_ai_empty_payload | lỗi nghiệp vụ của resource"
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Conflict:
+      description: |
+        Xung đột nghiệp vụ. Khi create gặp bản ghi đã tồn tại (kể cả do request song song tạo trước),
+        response là 409 kèm `data.existing_id`; chỉ request thực sự tạo bản ghi nhận 201.
+        Cũng dùng khi tài nguyên đang bị khóa ghi (gọi lại sau vài giây).
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    TooLarge:
+      description: omi_ai_payload_too_large (> 1 MB)
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    TooMany:
+      description: "omi_ai_rate_limited (> 120 request/60 giây/kết nối) | omi_ai_too_many_failures (> 30 request không có key hợp lệ/300 giây/IP, hoặc > 600/300 giây toàn site)"
+      headers:
+        Retry-After:
+          description: Số giây đến khi cửa sổ đếm hiện tại kết thúc
+          schema: { type: integer, minimum: 1 }
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Internal:
+      description: omi_ai_internal_error (handler ném exception) hoặc lỗi nghiệp vụ 5xx của resource
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+paths:
+  /discovery:
+    get:
+      summary: Resource, thao tác, field, filter, quan hệ mà key được cấp
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Discovery' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /resources/{resource}:
+    parameters: [{ $ref: '#/components/parameters/Resource' }]
+    get:
+      summary: Danh sách (scope <resource>:read)
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/PerPage' }
+        - name: filters
+          in: query
+          style: form
+          explode: true
+          schema: { type: object, additionalProperties: true }
+          description: Chỉ các filter liệt kê trong discovery; filter lạ → 400
+      responses:
+        '200':
+          description: OK (header X-WP-Total, X-WP-TotalPages)
+          content: { application/json: { schema: { $ref: '#/components/schemas/ListEnvelope' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '405': { $ref: '#/components/responses/NotSupported' }
+        '429': { $ref: '#/components/responses/TooMany' }
+    post:
+      summary: Tạo (scope <resource>:create)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object } } }
+      responses:
+        '201': { description: Request này đã tạo bản ghi mới, content: { application/json: { schema: { $ref: '#/components/schemas/ItemEnvelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '405': { $ref: '#/components/responses/NotSupported' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /resources/{resource}/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Resource' }
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      summary: Đọc một bản ghi (scope <resource>:read)
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ItemEnvelope' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '405': { $ref: '#/components/responses/NotSupported' }
+        '429': { $ref: '#/components/responses/TooMany' }
+    patch:
+      summary: Cập nhật một phần (scope <resource>:update). Chỉ PATCH; PUT/POST lên item trả 404 rest_no_route.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, minProperties: 1 } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ItemEnvelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '405': { $ref: '#/components/responses/NotSupported' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '429': { $ref: '#/components/responses/TooMany' }
+  /resources/{resource}/actions/{action}:
+    parameters:
+      - { $ref: '#/components/parameters/Resource' }
+      - { $ref: '#/components/parameters/Action' }
+    post:
+      summary: Chạy action (scope <resource>:<action>)
+      requestBody:
+        content: { application/json: { schema: { type: object } } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ItemEnvelope' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '429': { $ref: '#/components/responses/TooMany' }
+        '500': { $ref: '#/components/responses/Internal' }
