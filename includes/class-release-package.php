@@ -49,9 +49,56 @@ final class Release_Package
         'Thumbs.db',
     ];
 
+    /**
+     * Text files are staged with LF endings so the ZIP does not depend on core.autocrlf of the checkout.
+     *
+     * @var list<string>
+     */
+    public const TEXT_EXTENSIONS = ['php', 'css', 'js', 'json', 'html', 'htm', 'txt', 'md', 'svg', 'xml', 'pot', 'po'];
+
+    /** 1980-01-01T00:00:00Z — earliest DOS timestamp; overridable via SOURCE_DATE_EPOCH. */
+    public const DEFAULT_ZIP_MTIME = 315532800;
+
     public static function expected_asset_name(string $version): string
     {
         return GitHub_Release_Client::expected_asset_name($version);
+    }
+
+    public static function zip_mtime(): int
+    {
+        $epoch = getenv('SOURCE_DATE_EPOCH');
+
+        return is_string($epoch) && ctype_digit($epoch) && (int) $epoch >= self::DEFAULT_ZIP_MTIME
+            ? (int) $epoch
+            : self::DEFAULT_ZIP_MTIME;
+    }
+
+    /**
+     * Checksums of a built ZIP and every packaged entry, for release manifests.
+     *
+     * @return array{zip_sha256:string,zip_bytes:int,files:list<array{path:string,sha256:string,bytes:int}>}
+     */
+    public static function manifest(string $zipPath): array
+    {
+        $files = [];
+        $zip = new \ZipArchive();
+        if ($zip->open($zipPath) === true) {
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $name = (string) $zip->getNameIndex($i);
+                if (str_ends_with($name, '/')) {
+                    continue;
+                }
+                $body = (string) $zip->getFromIndex($i);
+                $files[] = ['path' => $name, 'sha256' => hash('sha256', $body), 'bytes' => strlen($body)];
+            }
+            $zip->close();
+        }
+
+        return [
+            'zip_sha256' => (string) hash_file('sha256', $zipPath),
+            'zip_bytes' => (int) filesize($zipPath),
+            'files' => $files,
+        ];
     }
 
     /**
@@ -186,7 +233,8 @@ final class Release_Package
                 if (! is_dir($dir)) {
                     mkdir($dir, 0775, true);
                 }
-                if (! copy($from, $to)) {
+                $body = file_get_contents($from);
+                if (! is_string($body) || file_put_contents($to, str_replace("\r\n", "\n", $body)) === false) {
                     $errors[] = 'Failed to copy '.$rel;
                 }
             }
@@ -363,16 +411,26 @@ final class Release_Package
             new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
             \RecursiveIteratorIterator::SELF_FIRST,
         );
+        $entries = [];
         foreach ($iterator as $file) {
             /** @var \SplFileInfo $file */
             $path = str_replace('\\', '/', $file->getPathname());
             $rel = substr($path, strlen($dir) + 1);
-            $entry = $prefix.'/'.$rel;
-            if ($file->isDir()) {
-                $zip->addEmptyDir(rtrim($entry, '/').'/');
+            $entries[$prefix.'/'.$rel.($file->isDir() ? '/' : '')] = $file->isDir() ? null : $path;
+        }
+        // Stable order, timestamps and permissions keep the archive byte-identical across builds of one commit.
+        ksort($entries, SORT_STRING);
+        $mtime = self::zip_mtime();
+        foreach ($entries as $entry => $path) {
+            if ($path === null) {
+                $zip->addEmptyDir(rtrim($entry, '/'));
+                $mode = 040755;
             } else {
-                $zip->addFile($path, $entry);
+                $zip->addFromString($entry, (string) file_get_contents($path));
+                $mode = 0100644;
             }
+            $zip->setMtimeName($entry, $mtime);
+            $zip->setExternalAttributesName($entry, \ZipArchive::OPSYS_UNIX, $mode << 16);
         }
     }
 
@@ -408,7 +466,11 @@ final class Release_Package
                 if (! is_dir($parent)) {
                     mkdir($parent, 0775, true);
                 }
-                copy($path, $target);
+                if (in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), self::TEXT_EXTENSIONS, true)) {
+                    file_put_contents($target, str_replace("\r\n", "\n", (string) file_get_contents($path)));
+                } else {
+                    copy($path, $target);
+                }
             }
         }
     }

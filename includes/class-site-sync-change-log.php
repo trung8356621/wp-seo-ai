@@ -42,7 +42,7 @@ final class Site_Sync_Change_Log
 
         add_action('before_delete_post', [self::class, 'on_before_delete_post'], 5, 1);
         add_action('wp_trash_post', [self::class, 'on_trash_post'], 5, 1);
-        add_action('pre_delete_term', [self::class, 'on_pre_delete_term'], 5, 3);
+        add_action('pre_delete_term', [self::class, 'on_pre_delete_term'], 5, 2);
         add_action('created_term', [self::class, 'on_term_upsert'], 20, 3);
         add_action('edited_term', [self::class, 'on_term_upsert'], 20, 3);
 
@@ -181,15 +181,17 @@ final class Site_Sync_Change_Log
     }
 
     /**
-     * @param  int|string  $termId
-     * @param  int|string  $ttId
-     * @param  string      $taxonomy
+     * WordPress fires pre_delete_term with ($term, $taxonomy); a third argument from older direct callers
+     * ($termId, $ttId, $taxonomy) still wins as the taxonomy.
+     *
+     * @param  int|string   $termId
+     * @param  int|string   $taxonomy
+     * @param  string|null  $legacyTaxonomy
      */
-    public static function on_pre_delete_term($termId, $ttId, $taxonomy): void
+    public static function on_pre_delete_term($termId, $taxonomy, $legacyTaxonomy = null): void
     {
-        unset($ttId);
         $termId = (int) $termId;
-        $taxonomy = (string) $taxonomy;
+        $taxonomy = (string) ($legacyTaxonomy ?? $taxonomy);
         if ($termId <= 0 || $taxonomy === '') {
             return;
         }

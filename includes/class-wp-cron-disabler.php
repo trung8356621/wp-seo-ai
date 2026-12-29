@@ -51,6 +51,6 @@ final class Wp_Cron_Disabler
 
     public static function is_disabled(): bool
     {
-        return true;
+        return Runtime_Mode::block_wp_cron();
     }
 }
